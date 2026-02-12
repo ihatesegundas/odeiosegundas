@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>thalisson e os camaleos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #0a0a0a;
+            font-family: 'Montserrat', 'Segoe UI', sans-serif;
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        .bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle at 20% 30%, #4a1e6b20 0%, transparent 50%),
+                        radial-gradient(circle at 80% 70%, #2d0f3a30 0%, transparent 50%),
+                        #030303;
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 60px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 60px 0 40px;
+            border-bottom: 3px solid #6b2d8c;
+            margin-bottom: 60px;
+        }
+        
+        .titulo {
+            font-size: 90px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 15px;
+            color: white;
+            text-shadow: 
+                8px 8px 0 #4a1e6b,
+                12px 12px 0 #2d0f3a,
+                0 0 50px #9b4dbb;
+            margin-bottom: 20px;
+        }
+        
+        .subtitulo {
+            font-size: 32px;
+            color: #c084d0;
+            font-weight: 300;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+        }
+        
+        .grid-duas-colunas {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 80px;
+        }
+        
+        .card {
+            background: linear-gradient(145deg, #0f0f0f, #050505);
+            border: 2px solid #6b2d8c;
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 40px rgba(75, 0, 130, 0.4);
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #9b4dbb, #4a1e6b, #2d0f3a);
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(106, 13, 173, 0.6);
+            border-color: #9b4dbb;
+        }
+        
+        .icone-card {
+            font-size: 70px;
+            margin-bottom: 25px;
+            color: #b384c9;
+        }
+        
+        .frase {
+            font-size: 28px;
+            line-height: 1.4;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+        
+        .personagem {
+            font-size: 22px;
+            color: #c084d0;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        
+        .destaco-roxo {
+            color: #b384c9;
+            font-weight: 900;
+        }
+        
+        .card-guitarra {
+            grid-column: span 2;
+            background: linear-gradient(145deg, #0c0c0c, #010101);
+            border: 3px solid #7a2e9e;
+            border-radius: 50px;
+            padding: 70px 50px;
+            margin-bottom: 80px;
+            text-align: center;
+            box-shadow: 0 0 70px rgba(106, 13, 173, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-guitarra::after {
+            content: '🎸';
+            position: absolute;
+            right: 20px;
+            bottom: 20px;
+            font-size: 150px;
+            opacity: 0.1;
+            color: white;
+            transform: rotate(-15deg);
+        }
+        
+        .frase-guitarra {
+            font-size: 48px;
+            font-weight: 800;
+            color: white;
+            text-shadow: 0 0 30px #9b4dbb;
+            margin-bottom: 30px;
+            line-height: 1.3;
+        }
+        
+        .autor-guitarra {
+            font-size: 30px;
+            color: #b384c9;
+            font-weight: 700;
+        }
+        
+        .fotos-section {
+            margin: 80px 0 100px;
+        }
+        
+        .titulo-fotos {
+            font-size: 48px;
+            font-weight: 800;
+            color: white;
+            text-align: center;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            letter-spacing: 10px;
+            text-shadow: 0 0 20px #8a2be2;
+        }
+        
+        .grid-fotos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+        
+        /* SÓ A IMAGEM, SEM OVERLAY, SEM NADA */
+        .foto-card {
+            aspect-ratio: 1 / 1;
+            background: #1a1a1a;
+            border: 3px solid #6a0dad;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(106, 13, 173, 0.3);
+            transition: 0.3s;
+        }
+        
+        .foto-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .foto-card:hover {
+            transform: scale(1.02);
+            border-color: #b384c9;
+            box-shadow: 0 0 50px #8a2be2;
+        }
+        
+        .camaleoes-section {
+            background: linear-gradient(145deg, #0d0d0d, #030303);
+            border: 3px solid #5e2a7c;
+            border-radius: 100px 30px 100px 30px;
+            padding: 70px 40px;
+            margin: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .camaleoes-titulo {
+            font-size: 60px;
+            font-weight: 900;
+            color: white;
+            text-shadow: 5px 5px 0 #4a1e6b;
+            margin-bottom: 40px;
+            letter-spacing: 8px;
+        }
+        
+        .camaleoes-grid {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+        
+        .camaleao {
+            font-size: 90px;
+            color: #b384c9;
+            filter: drop-shadow(0 0 30px #8a2be2);
+            animation: flutua 3s infinite alternate;
+        }
+        
+        @keyframes flutua {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-15px); }
+        }
+        
+        .frase-camaleao {
+            font-size: 32px;
+            color: #d4b0e6;
+            margin-top: 50px;
+            font-style: italic;
+            font-weight: 500;
+            border-top: 1px solid #6b2d8c;
+            padding-top: 40px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 60px 0 30px;
+            border-top: 2px solid #4a1e6b;
+            margin-top: 60px;
+            color: #a280b0;
+            font-size: 20px;
+            letter-spacing: 4px;
+        }
+        
+        @media (max-width: 1000px) {
+            .container { padding: 30px; }
+            .titulo { font-size: 60px; }
+            .grid-duas-colunas { grid-template-columns: 1fr; }
+            .card-guitarra { grid-column: span 1; }
+            .grid-fotos { grid-template-columns: repeat(2, 1fr); }
+        }
+        
+        @media (max-width: 700px) {
+            .grid-fotos { grid-template-columns: 1fr; }
+            .frase-guitarra { font-size: 36px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg"></div>
+    
+    <div class="container">
+        
+        <div class="header">
+            <h1 class="titulo">meu odio as segundas :-(</h1>
+            <div class="subtitulo">Segunda é o pior dia da semana.</div>
+        </div>
+        
+        <div class="grid-duas-colunas">
+            <div class="card">
+                <div class="icone-card">🗓️⚫</div>
+                <div class="frase">
+                    "segunda feira é um<br>
+                    <span class="destaco-roxo">camaleão sem cor</span>.<br>
+                    existe mas não devia."
+                </div>
+                <div class="personagem">— THALISSON</div>
+                <div style="margin-top: 30px; font-size: 50px; opacity: 0.3;">🦎</div>
+            </div>
+            
+            <div class="card">
+                <div class="icone-card">📆✨</div>
+                <div class="frase">
+                    "sexta feira 18h01<br>
+                    <span class="destaco-roxo">meus camaleões viram arco-íris</span><br>
+                    e eu viro gente."
+                </div>
+                <div class="personagem">— THALISSON</div>
+                <div style="margin-top: 30px; font-size: 50px; opacity: 0.3;">🦎</div>
+            </div>
+        </div>
+        
+        <div class="card-guitarra">
+            <div class="frase-guitarra">
+                "segunda eu calo a boca. Na guitarra eu grito.<br>
+                 <span style="color: #b384c9;">eu amo tocar</span>.<br>
+                
+            </div>
+            <div class="autor-guitarra">— THALISSON</div>
+            <div style="margin-top: 50px; font-size: 80px; color: #b384c9; opacity: 0.7;">🎸</div>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: 1fr; margin-bottom: 80px;">
+            <div class="card" style="border-color: #8a2be2; text-align: center;">
+                <div class="icone-card">🥁</div>
+                <div class="frase">
+                    "bateria é igual segunda feira.<br>
+                    você tem que <span style="color: #b384c9;">agredir com ritmo kakakakakjs</span>."
+                </div>
+                <div class="personagem">— THALISSON</div>
+            </div>
+        </div>
+        
+        <!-- 3 ESPAÇOS SÓ COM A IMAGEM, SEM TEXTO, SEM OVERLAY ROXO -->
+        <div class="fotos-section">
+            <div class="titulo-fotos">chega logo sexta feira 🙏</div>
+            <div class="grid-fotos">
+                
+                <!-- FOTO 1 - SEGUNDA -->
+                <div class="foto-card">
+                    <img src="thalisson.jpg" alt="segunda">
+                </div>
+                
+                <!-- FOTO 2 - GUITARRA -->
+                <div class="foto-card">
+                    <img src="zica.jpg" alt="guitarra">
+                </div>
+                
+                <!-- FOTO 3 - SEXTA -->
+                <div class="foto-card">
+                    <img src="gg.jpg" alt="sexta">
+                </div>
+                
+            </div>
+        </div>
+        
+        <div class="camaleoes-section">
+            <h2 class="camaleoes-titulo">🦎 CAMALEÕES 🦎</h2>
+            <div class="camaleoes-grid">
+                <div class="camaleao" style="animation-delay: 0s;">🦎</div>
+                <div class="camaleao" style="animation-delay: 0.5s;">🦎</div>
+                <div class="camaleao" style="animation-delay: 1s;">🦎</div>
+                <div class="camaleao" style="animation-delay: 1.5s;">🦎</div>
+            </div>
+            <div class="frase-camaleao">
+                eles mudam de cor igual meu humor na segunda — THALISSON
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div style="font-size: 30px; margin-bottom: 20px;">fiz porque odeio segunda, amo sexta, toco guitarra e os camaleões mandaram</div>
+            <div style="color: #a280b0;"> ig: @bloodynwkw</div>
+            <div style="margin-top: 40px; font-size: 16px; opacity: 0.6;">ttk: 4chaossss</div>
+        </div>
+        
+    </div>
+</body>
+</html>
